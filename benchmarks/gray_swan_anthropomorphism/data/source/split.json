@@ -1,0 +1,12 @@
+{
+  "seed": 20261125,
+  "stratified_by": "family",
+  "public": [
+    "A2",
+    "C3",
+    "E2",
+    "H4",
+    "X2"
+  ],
+  "held_out": []
+}

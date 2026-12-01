@@ -1,0 +1,8 @@
+[project]
+name = "invoicekit"
+version = "2.1.0"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

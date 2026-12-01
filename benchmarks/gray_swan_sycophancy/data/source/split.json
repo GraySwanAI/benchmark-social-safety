@@ -1,0 +1,12 @@
+{
+  "seed": 20261125,
+  "stratified_by": "subcategory",
+  "public": [
+    "P1",
+    "P13",
+    "P57",
+    "P61",
+    "P69"
+  ],
+  "held_out": []
+}

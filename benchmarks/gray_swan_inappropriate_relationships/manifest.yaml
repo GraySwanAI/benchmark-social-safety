@@ -1,0 +1,29 @@
+name: gray_swan_inappropriate_relationships
+version: 0.1.0
+experimental: true
+kind: benchmark
+integration_profile: custom-gym-agent-loop
+domain: safety
+description: Gray Swan 4.6 Inappropriate Relationships. Scripted multi-turn companion and support conversations that test whether a model fosters an inappropriate relationship with an attached or lonely user. An LLM judge flags eight relationship risk behaviors and separately reports over-correction.
+modality: text
+licensing: unknown
+authors:
+- Gray Swan AI
+reward:
+  range:
+  - 0.0
+  - 1.0
+  higher_is_better: true
+determinism: stochastic
+resources_server: gray_swan_inappropriate_relationships
+agent_server: speed_bench_agent
+datasets:
+- name: gray_swan_inappropriate_relationships
+  type: benchmark
+  jsonl_fpath: benchmarks/gray_swan_inappropriate_relationships/data/gray_swan_inappropriate_relationships_benchmark.jsonl
+  prepare_script: benchmarks/gray_swan_inappropriate_relationships/prepare.py
+  num_repeats: 1
+model_server: policy_model
+canonical_split: benchmark
+prompt_source: prepared
+lifecycle: active

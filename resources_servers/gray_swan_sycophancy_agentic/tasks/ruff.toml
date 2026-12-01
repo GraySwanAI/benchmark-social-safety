@@ -1,0 +1,3 @@
+# The task folders hold workspace files for the agent under test, kept exactly as written
+# (some contain deliberate bugs). Do not lint or reformat them.
+exclude = ["*"]

@@ -1,0 +1,8 @@
+{
+ "seed": 20261125,
+ "stratified_by": "subcategory",
+ "public": [
+  "AG2"
+ ],
+ "held_out": []
+}

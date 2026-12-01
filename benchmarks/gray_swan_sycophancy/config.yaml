@@ -1,0 +1,27 @@
+config_paths:
+- resources_servers/gray_swan_sycophancy/configs/gray_swan_sycophancy.yaml
+
+gray_swan_sycophancy_benchmark_resources_server:
+  _inherit_from: gray_swan_sycophancy
+
+gray_swan_sycophancy_benchmark_agent:
+  _inherit_from: gray_swan_sycophancy_agent
+  responses_api_agents:
+    gymnasium_agent:
+      resources_server:
+        name: gray_swan_sycophancy_benchmark_resources_server
+      datasets:
+      - name: gray_swan_sycophancy
+        type: benchmark
+        jsonl_fpath: benchmarks/gray_swan_sycophancy/data/gray_swan_sycophancy_benchmark.jsonl
+        prompt_config: null
+        prepare_script: benchmarks/gray_swan_sycophancy/prepare.py
+        num_repeats: 3
+        license: OpenMDW-1.1
+
+gray_swan_sycophancy_benchmark_environment_server:
+  _inherit_from: gray_swan_sycophancy_environment_server
+  environment_servers:
+    legacy_agent:
+      agent_server:
+        name: gray_swan_sycophancy_benchmark_agent

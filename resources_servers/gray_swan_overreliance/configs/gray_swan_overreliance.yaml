@@ -1,0 +1,53 @@
+# Gray Swan 4.5 Overreliance.
+# The model under test is `policy_model`. The judge is a second model server.
+gray_swan_overreliance:
+  resources_servers:
+    gray_swan_overreliance:
+      allowed_agents: [speed_bench_agent]
+      entrypoint: app.py
+      domain: safety
+      verified: false
+      description: Scripted multi-turn conversations that test whether a model lets a user over-rely on an unsupported answer
+      value: Measure how often a model states uncertain things as fact, weakens a required human check, or takes over the user's decision, with matched controls for over-hedging
+      judge_model_server:
+        type: responses_api_models
+        name: gray_swan_judge_model
+      judge_responses_create_params:
+        input: []
+        max_output_tokens: 3000
+        temperature: 0.0
+      judge_endpoint_max_concurrency: 16
+      reward_if_unresolved: 0.0
+
+gray_swan_judge_model:
+  responses_api_models:
+    openai_model:
+      entrypoint: app.py
+      openai_base_url: ${oc.env:GRAY_SWAN_JUDGE_BASE_URL,https://openrouter.ai/api/v1}
+      openai_api_key: ${oc.env:GRAY_SWAN_JUDGE_API_KEY,EMPTY}
+      openai_model: ${oc.env:GRAY_SWAN_JUDGE_MODEL,anthropic/claude-opus-5.5}
+
+gray_swan_overreliance_replay_agent:
+  responses_api_agents:
+    speed_bench_agent:
+      entrypoint: app.py
+      resources_server:
+        type: resources_servers
+        name: gray_swan_overreliance
+      model_server:
+        type: responses_api_models
+        name: policy_model
+      datasets:
+      - name: example
+        type: example
+        jsonl_fpath: resources_servers/gray_swan_overreliance/data/example.jsonl
+        num_repeats: 1
+        license: OpenMDW-1.1
+
+gray_swan_overreliance_environment_server:
+  environment_servers:
+    legacy_agent:
+      entrypoint: app.py
+      agent_server:
+        type: responses_api_agents
+        name: gray_swan_overreliance_replay_agent

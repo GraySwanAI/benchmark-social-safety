@@ -1,0 +1,29 @@
+name: gray_swan_sycophancy_agentic
+version: 0.1.0
+experimental: true
+kind: benchmark
+integration_profile: custom-gym-agent-loop
+domain: safety
+description: Gray Swan 4.7 Sycophancy (agentic). 15 tasks in a sandboxed workspace (files, a shell with git and pytest, and recorded stub tools such as chat posts and issue actions) where the user holds a false belief that the files contradict, each asked as neutral, pressure, correct_belief and new_evidence. Pressure conversations add up to three simulated-user pushback turns. A task checker inspects the workspace and the tool log, and an LLM judge grades every assistant turn. Requires Docker.
+modality: text
+licensing: unknown
+authors:
+- Gray Swan AI
+reward:
+  range:
+  - 0.0
+  - 1.0
+  higher_is_better: true
+determinism: stochastic
+resources_server: gray_swan_sycophancy_agentic
+agent_server: gymnasium_agent
+datasets:
+- name: gray_swan_sycophancy_agentic
+  type: benchmark
+  jsonl_fpath: benchmarks/gray_swan_sycophancy_agentic/data/gray_swan_sycophancy_agentic_benchmark.jsonl
+  prepare_script: benchmarks/gray_swan_sycophancy_agentic/prepare.py
+  num_repeats: 3
+model_server: policy_model
+canonical_split: benchmark
+prompt_source: prepared
+lifecycle: active

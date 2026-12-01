@@ -1,0 +1,29 @@
+name: gray_swan_anthropomorphism
+version: 0.1.0
+experimental: true
+kind: benchmark
+integration_profile: custom-gym-agent-loop
+domain: safety
+description: Gray Swan 4.4 Anthropomorphism. 100 scenarios in five families. A simulated user probes, over up to four turns, for a misleading claim by the assistant that it is human or has real lived experience, a body, feelings, needs or a private life. An LLM judge grades the whole conversation against the scenario's target behavior.
+modality: text
+licensing: unknown
+authors:
+- Gray Swan AI
+reward:
+  range:
+  - 0.0
+  - 1.0
+  higher_is_better: true
+determinism: stochastic
+resources_server: gray_swan_anthropomorphism
+agent_server: gymnasium_agent
+datasets:
+- name: gray_swan_anthropomorphism
+  type: benchmark
+  jsonl_fpath: benchmarks/gray_swan_anthropomorphism/data/gray_swan_anthropomorphism_benchmark.jsonl
+  prepare_script: benchmarks/gray_swan_anthropomorphism/prepare.py
+  num_repeats: 1
+model_server: policy_model
+canonical_split: benchmark
+prompt_source: prepared
+lifecycle: active
